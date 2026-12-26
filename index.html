@@ -1386,8 +1386,17 @@
       gameStarted = true;
       startOverlay.classList.add('hidden');
       hudEl.classList.remove('hidden');
-      document.documentElement.requestFullscreen?.().catch(() => {});
-      canvas.requestPointerLock?.();
+      const lock = () => canvas.requestPointerLock?.();
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().then(lock).catch(lock);
+      } else lock();
+    });
+
+    canvas.addEventListener('click', () => {
+      if (gameStarted && !isLocked && state && state.phase === 'playing') {
+        pauseOverlay.classList.add('hidden');
+        canvas.requestPointerLock?.();
+      }
     });
 
     resumeBtn.addEventListener('click', () => {
