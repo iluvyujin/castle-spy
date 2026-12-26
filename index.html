@@ -578,12 +578,12 @@
         playNoise(0.055, sprint ? 320 : 220, sprint ? 0.07 : 0.045, 'lowpass');
       },
       spotted() {
-        playTone(440, 880, 0.16, 0.14, 'sawtooth');
-        setTimeout(() => playTone(660, 990, 0.18, 0.11, 'sawtooth'), 140);
+        playTone(440, 880, 0.16, 0.06, 'sawtooth');
+        setTimeout(() => playTone(660, 990, 0.18, 0.05, 'sawtooth'), 140);
       },
       hurt() {
-        playNoise(0.16, 380, 0.2, 'lowpass');
-        playTone(150, 55, 0.18, 0.18, 'sawtooth');
+        playNoise(0.16, 380, 0.10, 'lowpass');
+        playTone(150, 55, 0.18, 0.09, 'sawtooth');
       },
       pickup() {
         playTone(523, 659, 0.12, 0.12, 'triangle');
@@ -602,14 +602,14 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.22;
     // Shadow: moon-only 1024 PCFSoftShadowMap (keeps FPS steady while grounding exterior silhouettes)
     renderer.shadowMap.enabled = !IS_SHOT;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1322);
-    scene.fog = new THREE.FogExp2(0x0c1526, 0.0085);
+    scene.background = new THREE.Color(0x132036);
+    scene.fog = new THREE.FogExp2(0x162238, 0.0055);
 
     const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.08, 320);
     // Camera rotation order YXZ:
@@ -620,10 +620,10 @@
     scene.add(camera);
 
     // Base lighting: hemisphere + moon directional (shadow 1024)
-    const hemiLight = new THREE.HemisphereLight(0x8db2e8, 0x26201a, 0.72);
+    const hemiLight = new THREE.HemisphereLight(0xa4c6f5, 0x3b332b, 1.0);
     scene.add(hemiLight);
 
-    const moonLight = new THREE.DirectionalLight(0xc8ddff, 1.25);
+    const moonLight = new THREE.DirectionalLight(0xdceaff, 1.45);
     moonLight.position.set(45, 95, 65);
     moonLight.castShadow = true;
     moonLight.shadow.mapSize.set(1024, 1024);
